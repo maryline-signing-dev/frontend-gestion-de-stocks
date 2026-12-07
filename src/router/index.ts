@@ -17,6 +17,9 @@ import PermissionFormView from '@/views/admin/permissions/PermissionFormView.vue
 import FlowListView from '@/views/flows/FlowListView.vue'
 import FlowFormView from '@/views/flows/FlowFormView.vue'
 import FlowDetailView from '@/views/flows/FlowDetailView.vue'
+import AvailabilityView from '@/views/analysis/AvailabilityView.vue'
+import RotationView from '@/views/analysis/RotationView.vue'
+import RuptureView from '@/views/analysis/RuptureView.vue'
 import { useAuthStore } from '@/stores/auth'
 
 export const router = createRouter({
@@ -32,6 +35,9 @@ export const router = createRouter({
         { path: 'products/new', name: 'product-create', component: ProductFormView, meta: { permissions: ['gérer les produits'] } },
         { path: 'products/:id', name: 'product-detail', component: ProductDetailView, meta: { permissions: ['consulter les produits'] } },
         { path: 'products/:id/edit', name: 'product-edit', component: ProductFormView, meta: { permissions: ['consulter les produits', 'gérer les produits'] } },
+        { path: 'products/:id/availability', name: 'product-availability', component: AvailabilityView, meta: { permissions: ['consulter les produits', 'consulter la disponibilité'] } },
+        { path: 'products/:id/rotation', name: 'product-rotation', component: RotationView, meta: { permissions: ['consulter les produits', 'analyser la rotation'] } },
+        { path: 'products/:id/ruptures', name: 'product-ruptures', component: RuptureView, meta: { permissions: ['consulter les produits', 'consulter les ruptures'] } },
         { path: 'users', name: 'users', component: UserListView, meta: { roles: ['Superadministrateur'], permissions: ['gérer les utilisateurs'] } },
         { path: 'users/new', name: 'user-create', component: UserFormView, meta: { roles: ['Superadministrateur'], permissions: ['gérer les utilisateurs'] } },
         { path: 'users/:id', name: 'user-detail', component: UserDetailView, meta: { roles: ['Superadministrateur'], permissions: ['gérer les utilisateurs'] } },

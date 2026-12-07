@@ -42,6 +42,10 @@ Les modules Utilisateurs, Rôles et Permissions sont réservés au rôle `Supera
 
 Le module utilise `GET/POST /flows`, `GET/PUT /flows/:idFlow`, `PATCH /flows/:idFlow/status` et `PATCH /flows/:idFlow/cancel`. La consultation propose recherche, filtres sur produit/sens/état/période, tri, pagination et groupement selon les champs prévus par l’API. Un flux planifié peut être modifié; les transitions et l’annulation respectent les états acceptés par le Backend. L’accès à la liste/fiche nécessite `consulter les flux`, et les écritures nécessitent `gérer les flux`. Le choix d’un produit nécessite aussi `consulter les produits`, car l’API Flux ne propose pas de route de recherche de produits.
 
+## Module Analyses
+
+Les analyses sont accessibles depuis la fiche produit selon les permissions disponibles : disponibilité via `GET /availability/:idProduct`, rotation via `GET /rotation/:idProduct` et rupture via `GET /ruptures/:idProduct`. La disponibilité permet une date cible historique, actuelle ou future. Rotation et rupture acceptent le mode automatique ou une période personnalisée terminée au plus tard aujourd’hui. Les estimations affichent explicitement les limites d’historique calculées par le Backend; le frontend ne fabrique aucune prévision. L’accès dans l’interface dépend aussi de `consulter les produits`, nécessaire pour ouvrir une fiche produit.
+
 ## Vérifications et build
 
 ```sh

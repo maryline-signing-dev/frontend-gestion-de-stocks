@@ -45,6 +45,16 @@
           </dl>
         </div>
       </div>
+      <div v-if="canAnalyzeAvailability || canAnalyzeRuptures || canAnalyzeRotation" class="card product-card border-0 mt-4">
+        <div class="card-body p-3 p-lg-4">
+          <h2 class="h5 mb-3">Analyses de stock</h2>
+          <div class="d-flex flex-wrap gap-2">
+            <RouterLink v-if="canAnalyzeAvailability" class="btn btn-outline-primary" :to="{ name: 'product-availability', params: { id: product.idProduct } }">Disponibilité</RouterLink>
+            <RouterLink v-if="canAnalyzeRuptures" class="btn btn-outline-primary" :to="{ name: 'product-ruptures', params: { id: product.idProduct } }">Ruptures et date estimée</RouterLink>
+            <RouterLink v-if="canAnalyzeRotation" class="btn btn-outline-primary" :to="{ name: 'product-rotation', params: { id: product.idProduct } }">Rotation</RouterLink>
+          </div>
+        </div>
+      </div>
     </template>
   </section>
 </template>
@@ -68,6 +78,9 @@ const working = ref(false)
 const errorMessage = ref('')
 const actionError = ref('')
 const canManage = auth.hasPermission(MANAGE_PRODUCTS)
+const canAnalyzeAvailability = auth.hasPermission('consulter la disponibilité')
+const canAnalyzeRuptures = auth.hasPermission('consulter les ruptures')
+const canAnalyzeRotation = auth.hasPermission('analyser la rotation')
 
 async function loadProduct(): Promise<void> {
   loading.value = true

@@ -143,6 +143,8 @@ function setForm(product: Product): void {
 
 function validate(): boolean {
   for (const key of Object.keys(fieldErrors)) delete fieldErrors[key]
+  const referenceQuantity = String(form.referenceQuantity).trim()
+  const priceValue = String(form.price).trim()
   if (!form.designation) fieldErrors.designation = 'La désignation est obligatoire.'
   else if (form.designation.length > 180) fieldErrors.designation = '180 caractères maximum.'
   if (!form.unit) fieldErrors.unit = 'L’unité est obligatoire.'
@@ -150,13 +152,13 @@ function validate(): boolean {
   if (form.description.length > 5000) fieldErrors.description = '5000 caractères maximum.'
 
   const quantity = Number(form.referenceQuantity)
-  if (form.referenceQuantity.trim() === '' || !Number.isFinite(quantity) || quantity < 0 || quantity > 999999999.999) {
+  if (referenceQuantity === '' || !Number.isFinite(quantity) || quantity < 0 || quantity > 999999999.999) {
     fieldErrors.referenceQuantity = 'Saisissez une quantité comprise entre 0 et 999999999.999.'
   }
   if (!form.referenceDate || Number.isNaN(new Date(form.referenceDate).getTime())) {
     fieldErrors.referenceDate = 'La date de référence est obligatoire.'
   }
-  if (form.price.trim() === '') {
+  if (priceValue === '') {
     if (isEdit.value && existingPrice.value !== null) {
       fieldErrors.price = 'La suppression du prix existant n’est pas prise en charge.'
     }
@@ -178,7 +180,7 @@ function toPayload(confirmSimilarDesignation: boolean): ProductInput {
     confirmSimilarDesignation,
   }
   payload.description = form.description
-  if (form.price.trim() !== '') payload.price = Number(form.price)
+  if (String(form.price).trim() !== '') payload.price = Number(form.price)
   return payload
 }
 
@@ -204,7 +206,10 @@ async function loadProduct(): Promise<void> {
 
 async function submit(confirmSimilarDesignation: boolean): Promise<void> {
   errorMessage.value = ''
-  if (!validate()) return
+  if (!validate()) {
+    errorMessage.value = `Corrige les champs signalés : ${Object.values(fieldErrors).join(' ')}`
+    return
+  }
   saving.value = true
   similarProduct.value = null
   try {
