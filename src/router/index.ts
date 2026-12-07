@@ -14,6 +14,9 @@ import RoleFormView from '@/views/admin/roles/RoleFormView.vue'
 import RoleDetailView from '@/views/admin/roles/RoleDetailView.vue'
 import PermissionListView from '@/views/admin/permissions/PermissionListView.vue'
 import PermissionFormView from '@/views/admin/permissions/PermissionFormView.vue'
+import FlowListView from '@/views/flows/FlowListView.vue'
+import FlowFormView from '@/views/flows/FlowFormView.vue'
+import FlowDetailView from '@/views/flows/FlowDetailView.vue'
 import { useAuthStore } from '@/stores/auth'
 
 export const router = createRouter({
@@ -40,6 +43,10 @@ export const router = createRouter({
         { path: 'permissions', name: 'permissions', component: PermissionListView, meta: { roles: ['Superadministrateur'], permissions: ['gérer les permissions'] } },
         { path: 'permissions/new', name: 'permission-create', component: PermissionFormView, meta: { roles: ['Superadministrateur'], permissions: ['gérer les permissions'] } },
         { path: 'permissions/:id/edit', name: 'permission-edit', component: PermissionFormView, meta: { roles: ['Superadministrateur'], permissions: ['gérer les permissions'] } },
+        { path: 'flows', name: 'flows', component: FlowListView, meta: { permissions: ['consulter les flux'] } },
+        { path: 'flows/new', name: 'flow-create', component: FlowFormView, meta: { permissions: ['gérer les flux'] } },
+        { path: 'flows/:id', name: 'flow-detail', component: FlowDetailView, meta: { permissions: ['consulter les flux'] } },
+        { path: 'flows/:id/edit', name: 'flow-edit', component: FlowFormView, meta: { permissions: ['consulter les flux', 'gérer les flux'] } },
       ],
     },
     { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView },

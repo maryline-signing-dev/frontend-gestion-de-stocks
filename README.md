@@ -38,6 +38,10 @@ Le catalogue utilise le moteur transversal via `GET /products` : recherche dans 
 
 Les modules Utilisateurs, Rôles et Permissions sont réservés au rôle `Superadministrateur` et à la permission de gestion correspondante. Utilisateurs utilise `GET/POST /users`, `GET/PUT /users/:idUser`, les actions `enable`/`disable`, et les routes d’affectation des rôles et permissions directes. Le formulaire ne propose pas de changement de mot de passe car le Backend ne fournit pas de route dédiée. Rôles utilise `GET/POST /roles`, `GET/PUT /roles/:idRole`, `enable`/`disable` et les routes d’affectation des permissions. Permissions utilise `GET/POST /permissions`, `GET/PUT /permissions/:idPerm`; elle n’a pas d’action de suppression dans l’API. Les listes utilisent recherche, pagination et les options de consultation prises en charge par chaque endpoint.
 
+## Module Flux
+
+Le module utilise `GET/POST /flows`, `GET/PUT /flows/:idFlow`, `PATCH /flows/:idFlow/status` et `PATCH /flows/:idFlow/cancel`. La consultation propose recherche, filtres sur produit/sens/état/période, tri, pagination et groupement selon les champs prévus par l’API. Un flux planifié peut être modifié; les transitions et l’annulation respectent les états acceptés par le Backend. L’accès à la liste/fiche nécessite `consulter les flux`, et les écritures nécessitent `gérer les flux`. Le choix d’un produit nécessite aussi `consulter les produits`, car l’API Flux ne propose pas de route de recherche de produits.
+
 ## Vérifications et build
 
 ```sh

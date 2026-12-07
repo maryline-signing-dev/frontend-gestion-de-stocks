@@ -8,6 +8,7 @@
         </RouterLink>
         <nav class="main-navigation" aria-label="Navigation principale">
           <RouterLink v-if="auth.hasPermission('consulter les produits')" class="main-navigation-link" :to="{ name: 'products' }">Produits</RouterLink>
+          <RouterLink v-if="auth.hasPermission('consulter les flux')" class="main-navigation-link" :to="{ name: 'flows' }">Flux</RouterLink>
           <RouterLink v-if="auth.hasRole('Superadministrateur') && auth.hasPermission('gérer les utilisateurs')" class="main-navigation-link" :to="{ name: 'users' }">Utilisateurs</RouterLink>
           <RouterLink v-if="auth.hasRole('Superadministrateur') && auth.hasPermission('gérer les rôles')" class="main-navigation-link" :to="{ name: 'roles' }">Rôles</RouterLink>
           <RouterLink v-if="auth.hasRole('Superadministrateur') && auth.hasPermission('gérer les permissions')" class="main-navigation-link" :to="{ name: 'permissions' }">Permissions</RouterLink>
