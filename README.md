@@ -30,6 +30,10 @@ Configurer `VITE_API_PROXY_TARGET` dans `.env.local` avec l’origine du Backend
 
 Le Backend SPADS utilise un jeton opaque dans `Authorization: Bearer`, et non une session cookie. Le frontend appelle `POST /auth/login`, `GET /auth/me` et `POST /auth/logout`. Le jeton est conservé dans `sessionStorage` pour la durée de l’onglet afin de restaurer la session après rechargement; il n’est pas placé dans `localStorage`. Comme toute donnée accessible au JavaScript, il reste exposé en cas de faille XSS : maintenir les dépendances à jour et éviter l’injection de contenu non fiable.
 
+## Module Produits
+
+Le catalogue utilise le moteur transversal via `GET /products` : recherche dans la désignation, la description et l’unité ; filtres sur l’état, l’unité et les autorisations de réception/livraison ; tri, pagination et groupement par état, unité ou autorisations de réception/livraison. Les groupes décrivent les lignes de la page courante. Le module inclut également `GET /products/:idProduct`, `POST /products`, `PUT /products/:idProduct` et les actions `PATCH /products/:idProduct/status`, `/archive` et `/restore`. La consultation requiert `consulter les produits`; les modifications requièrent `gérer les produits`. Les produits sont archivés plutôt que supprimés. Une désignation similaire demande une confirmation explicite du Backend. L’API actuelle ne permet pas de retirer un prix déjà défini : le formulaire l’indique et bloque cette modification silencieuse.
+
 ## Vérifications et build
 
 ```sh

@@ -3,15 +3,27 @@
     <p class="home-kicker">ESPACE DE TRAVAIL</p>
     <h1 id="home-title">Bienvenue, {{ auth.user?.userName }}</h1>
     <p class="home-description">Votre espace est prêt. Les modules de gestion seront accessibles ici au fur et à mesure de leur mise en service.</p>
-    <div class="empty-state" aria-hidden="true">
-      <div class="empty-state-icon"><i></i><i></i><i></i></div>
+    <div v-if="route.query.access === 'denied'" class="alert alert-warning" role="alert">
+      Votre compte ne dispose pas des permissions nécessaires pour accéder à cette page.
     </div>
-    <p class="empty-state-copy">Aucune fonctionnalité n’est encore disponible.</p>
+    <div v-if="route.query.created === 'true'" class="alert alert-success" role="status">Le produit a été créé.</div>
+    <RouterLink v-if="canConsultProducts || canManageProducts" class="home-module-link" :to="moduleDestination">
+      <span class="home-module-icon" aria-hidden="true">▤</span>
+      <span><strong>{{ canConsultProducts ? 'Produits' : 'Ajouter un produit' }}</strong><small>{{ canConsultProducts ? 'Consulter et gérer le catalogue' : 'Créer une fiche produit' }}</small></span>
+      <span class="ms-auto" aria-hidden="true">→</span>
+    </RouterLink>
+    <p v-else class="home-description mb-0">Aucun module n’est accessible avec les permissions actuelles.</p>
   </section>
 </template>
 
 <script setup lang="ts">
 import { useAuthStore } from '@/stores/auth'
+import { RouterLink, useRoute } from 'vue-router'
+import { computed } from 'vue'
 
 const auth = useAuthStore()
+const route = useRoute()
+const canConsultProducts = computed(() => auth.hasPermission('consulter les produits'))
+const canManageProducts = computed(() => auth.hasPermission('gérer les produits'))
+const moduleDestination = computed(() => canConsultProducts.value ? { name: 'products' } : { name: 'product-create' })
 </script>

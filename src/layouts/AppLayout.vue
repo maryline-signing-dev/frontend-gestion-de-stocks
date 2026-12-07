@@ -6,6 +6,9 @@
           <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="brand-name">SPADS</span>
         </RouterLink>
+        <nav v-if="auth.hasPermission('consulter les produits')" class="main-navigation" aria-label="Navigation principale">
+          <RouterLink class="main-navigation-link" :to="{ name: 'products' }">Produits</RouterLink>
+        </nav>
         <div class="d-flex align-items-center gap-3">
           <span class="account-indicator" aria-hidden="true"><i></i></span>
           <span class="account-name d-none d-sm-inline">{{ auth.user?.userName }}</span>
