@@ -1,11 +1,17 @@
 <template>
-  <section class="welcome-card card border-0 shadow-sm mx-auto">
-    <div class="card-body p-4 p-md-5">
-      <p class="eyebrow mb-2">SOCLE SPADS</p>
-      <h1 class="h3 mb-3">Le frontend est initialisé</h1>
-      <p class="text-secondary mb-0">
-        L’interface est prête à accueillir les modules SPADS après validation de ce socle.
-      </p>
+  <section class="home-content" aria-labelledby="home-title">
+    <p class="home-kicker">ESPACE DE TRAVAIL</p>
+    <h1 id="home-title">Bienvenue, {{ auth.user?.userName }}</h1>
+    <p class="home-description">Votre espace est prêt. Les modules de gestion seront accessibles ici au fur et à mesure de leur mise en service.</p>
+    <div class="empty-state" aria-hidden="true">
+      <div class="empty-state-icon"><i></i><i></i><i></i></div>
     </div>
+    <p class="empty-state-copy">Aucune fonctionnalité n’est encore disponible.</p>
   </section>
 </template>
+
+<script setup lang="ts">
+import { useAuthStore } from '@/stores/auth'
+
+const auth = useAuthStore()
+</script>

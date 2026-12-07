@@ -24,7 +24,11 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Configurer `VITE_API_BASE_URL` dans `.env.local` avec l’URL de base réellement exposée par le Backend (ou son reverse proxy). `VITE_API_WITH_CREDENTIALS` active `withCredentials` pour un mécanisme de session par cookie. Aucun secret ne doit être placé dans une variable `VITE_*`.
+Configurer `VITE_API_PROXY_TARGET` dans `.env.local` avec l’origine du Backend local (par défaut `http://localhost:3000`). Le préfixe `/api` est retiré par le proxy Vite afin de joindre les routes Backend (`/auth`, etc.). En production, le reverse proxy devra appliquer la même correspondance, ou `VITE_API_BASE_URL` pourra désigner une origine API directement accessible. `VITE_API_WITH_CREDENTIALS` active `withCredentials` uniquement si un mécanisme de session par cookie est utilisé. Aucun secret ne doit être placé dans une variable `VITE_*`.
+
+## Authentification
+
+Le Backend SPADS utilise un jeton opaque dans `Authorization: Bearer`, et non une session cookie. Le frontend appelle `POST /auth/login`, `GET /auth/me` et `POST /auth/logout`. Le jeton est conservé dans `sessionStorage` pour la durée de l’onglet afin de restaurer la session après rechargement; il n’est pas placé dans `localStorage`. Comme toute donnée accessible au JavaScript, il reste exposé en cas de faille XSS : maintenir les dépendances à jour et éviter l’injection de contenu non fiable.
 
 ## Vérifications et build
 
