@@ -12,42 +12,18 @@
 
     <div class="card product-card border-0">
       <div class="card-body p-3 p-lg-4">
-        <div class="consultation-toolbar mb-3">
-          <form class="product-search" role="search" @submit.prevent="applySearch">
-            <label class="visually-hidden" for="product-search">Rechercher un produit par désignation, description ou unité</label>
-            <div class="input-group">
-              <span class="input-group-text search-input-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
-              </span>
-              <input id="product-search" v-model="searchInput" class="form-control" type="search" placeholder="Désignation, description ou unité" />
-              <button class="btn btn-primary search-submit" type="submit" aria-label="Lancer la recherche">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
-              </button>
-            </div>
-          </form>
-          <button
-            class="btn btn-outline-secondary options-toggle"
-            :class="{ 'options-toggle-active': optionsOpen || activeOptionCount > 0 }"
-            type="button"
-            :aria-expanded="optionsOpen"
-            aria-controls="product-consultation-options"
-            :aria-label="`Options de consultation${activeOptionCount ? `, ${activeOptionCount} personnalisée(s)` : ''}`"
-            @click="toggleOptions"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /><circle cx="9" cy="6" r="2" /><circle cx="15" cy="12" r="2" /><circle cx="8" cy="18" r="2" /></svg>
-            <span>Options</span>
-            <span v-if="activeOptionCount" class="badge rounded-pill text-bg-primary">{{ activeOptionCount }}</span>
-          </button>
-        </div>
-
-        <form v-show="optionsOpen" id="product-consultation-options" class="consultation-panel mb-4" @submit.prevent="applyOptions">
-          <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
-            <div>
-              <h2 class="h6 mb-1">Options de consultation</h2>
-              <p class="small text-secondary mb-0">Affinez et ordonnez les résultats du catalogue. Les groupes portent sur la page affichée.</p>
-            </div>
-            <button class="btn-close" type="button" aria-label="Fermer les options" @click="optionsOpen = false"></button>
-          </div>
+        <ConsultationToolbar
+          v-model:search="searchInput"
+          v-model:expanded="optionsOpen"
+          :active-option-count="activeOptionCount"
+          options-id="product-consultation-options"
+          placeholder="Désignation, description ou unité"
+          search-label="Rechercher un produit par désignation, description ou unité"
+          description="Affinez et ordonnez les résultats du catalogue. Les groupes portent sur la page affichée."
+          @search="applySearch"
+          @apply="applyOptions"
+          @reset="resetOptions"
+        >
           <div class="row g-3 align-items-end">
             <div class="col-12 col-sm-6 col-lg-3">
               <label class="form-label" for="status-filter">État</label>
@@ -112,11 +88,7 @@
               <div v-if="pageLimitError" id="page-limit-error" class="small text-danger mt-1" role="alert">{{ pageLimitError }}</div>
             </div>
           </div>
-          <div class="d-flex flex-column-reverse flex-sm-row justify-content-end gap-2 mt-3 pt-3 border-top">
-            <button class="btn btn-link text-secondary" type="button" @click="resetOptions">Réinitialiser</button>
-            <button class="btn btn-primary" type="submit">Appliquer les options</button>
-          </div>
-        </form>
+        </ConsultationToolbar>
 
         <div v-if="errorMessage" class="alert alert-danger" role="alert">{{ errorMessage }}</div>
 
@@ -193,8 +165,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
+import ConsultationToolbar from '@/components/common/ConsultationToolbar.vue'
 import ProductStatusBadge from '@/components/products/ProductStatusBadge.vue'
 import { productService } from '@/services/products'
 import { useAuthStore } from '@/stores/auth'
@@ -273,20 +246,18 @@ function applySearch(): void {
   void loadProducts()
 }
 
-function toggleOptions(): void {
-  if (!optionsOpen.value) {
-    draftStatusFilter.value = filters.value.status ?? ''
-    draftAllowIncoming.value = filters.value.allowIncoming === undefined ? '' : String(filters.value.allowIncoming) as 'true' | 'false'
-    draftAllowOutgoing.value = filters.value.allowOutgoing === undefined ? '' : String(filters.value.allowOutgoing) as 'true' | 'false'
-    draftUnitFilter.value = filters.value.unit ?? ''
-    draftSortBy.value = sortBy.value
-    draftSortOrder.value = sortOrder.value
-    draftGroupBy.value = groupBy.value
-    draftPageLimit.value = pageLimit.value
-    pageLimitError.value = ''
-  }
-  optionsOpen.value = !optionsOpen.value
-}
+watch(optionsOpen, (isOpen) => {
+  if (!isOpen) return
+  draftStatusFilter.value = filters.value.status ?? ''
+  draftAllowIncoming.value = filters.value.allowIncoming === undefined ? '' : String(filters.value.allowIncoming) as 'true' | 'false'
+  draftAllowOutgoing.value = filters.value.allowOutgoing === undefined ? '' : String(filters.value.allowOutgoing) as 'true' | 'false'
+  draftUnitFilter.value = filters.value.unit ?? ''
+  draftSortBy.value = sortBy.value
+  draftSortOrder.value = sortOrder.value
+  draftGroupBy.value = groupBy.value
+  draftPageLimit.value = pageLimit.value
+  pageLimitError.value = ''
+})
 
 function applyOptions(): void {
   if (!Number.isInteger(draftPageLimit.value) || draftPageLimit.value < 1 || draftPageLimit.value > 100) {

@@ -6,8 +6,11 @@
           <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="brand-name">SPADS</span>
         </RouterLink>
-        <nav v-if="auth.hasPermission('consulter les produits')" class="main-navigation" aria-label="Navigation principale">
-          <RouterLink class="main-navigation-link" :to="{ name: 'products' }">Produits</RouterLink>
+        <nav class="main-navigation" aria-label="Navigation principale">
+          <RouterLink v-if="auth.hasPermission('consulter les produits')" class="main-navigation-link" :to="{ name: 'products' }">Produits</RouterLink>
+          <RouterLink v-if="auth.hasRole('Superadministrateur') && auth.hasPermission('gérer les utilisateurs')" class="main-navigation-link" :to="{ name: 'users' }">Utilisateurs</RouterLink>
+          <RouterLink v-if="auth.hasRole('Superadministrateur') && auth.hasPermission('gérer les rôles')" class="main-navigation-link" :to="{ name: 'roles' }">Rôles</RouterLink>
+          <RouterLink v-if="auth.hasRole('Superadministrateur') && auth.hasPermission('gérer les permissions')" class="main-navigation-link" :to="{ name: 'permissions' }">Permissions</RouterLink>
         </nav>
         <div class="d-flex align-items-center gap-3">
           <span class="account-indicator" aria-hidden="true"><i></i></span>

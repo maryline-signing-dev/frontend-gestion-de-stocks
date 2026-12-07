@@ -34,6 +34,10 @@ Le Backend SPADS utilise un jeton opaque dans `Authorization: Bearer`, et non un
 
 Le catalogue utilise le moteur transversal via `GET /products` : recherche dans la désignation, la description et l’unité ; filtres sur l’état, l’unité et les autorisations de réception/livraison ; tri, pagination et groupement par état, unité ou autorisations de réception/livraison. Les groupes décrivent les lignes de la page courante. Le module inclut également `GET /products/:idProduct`, `POST /products`, `PUT /products/:idProduct` et les actions `PATCH /products/:idProduct/status`, `/archive` et `/restore`. La consultation requiert `consulter les produits`; les modifications requièrent `gérer les produits`. Les produits sont archivés plutôt que supprimés. Une désignation similaire demande une confirmation explicite du Backend. L’API actuelle ne permet pas de retirer un prix déjà défini : le formulaire l’indique et bloque cette modification silencieuse.
 
+## Administration des accès
+
+Les modules Utilisateurs, Rôles et Permissions sont réservés au rôle `Superadministrateur` et à la permission de gestion correspondante. Utilisateurs utilise `GET/POST /users`, `GET/PUT /users/:idUser`, les actions `enable`/`disable`, et les routes d’affectation des rôles et permissions directes. Le formulaire ne propose pas de changement de mot de passe car le Backend ne fournit pas de route dédiée. Rôles utilise `GET/POST /roles`, `GET/PUT /roles/:idRole`, `enable`/`disable` et les routes d’affectation des permissions. Permissions utilise `GET/POST /permissions`, `GET/PUT /permissions/:idPerm`; elle n’a pas d’action de suppression dans l’API. Les listes utilisent recherche, pagination et les options de consultation prises en charge par chaque endpoint.
+
 ## Vérifications et build
 
 ```sh

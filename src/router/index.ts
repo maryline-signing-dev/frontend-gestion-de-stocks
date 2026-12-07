@@ -6,6 +6,14 @@ import NotFoundView from '@/views/NotFoundView.vue'
 import ProductListView from '@/views/products/ProductListView.vue'
 import ProductDetailView from '@/views/products/ProductDetailView.vue'
 import ProductFormView from '@/views/products/ProductFormView.vue'
+import UserListView from '@/views/admin/users/UserListView.vue'
+import UserFormView from '@/views/admin/users/UserFormView.vue'
+import UserDetailView from '@/views/admin/users/UserDetailView.vue'
+import RoleListView from '@/views/admin/roles/RoleListView.vue'
+import RoleFormView from '@/views/admin/roles/RoleFormView.vue'
+import RoleDetailView from '@/views/admin/roles/RoleDetailView.vue'
+import PermissionListView from '@/views/admin/permissions/PermissionListView.vue'
+import PermissionFormView from '@/views/admin/permissions/PermissionFormView.vue'
 import { useAuthStore } from '@/stores/auth'
 
 export const router = createRouter({
@@ -21,6 +29,17 @@ export const router = createRouter({
         { path: 'products/new', name: 'product-create', component: ProductFormView, meta: { permissions: ['gérer les produits'] } },
         { path: 'products/:id', name: 'product-detail', component: ProductDetailView, meta: { permissions: ['consulter les produits'] } },
         { path: 'products/:id/edit', name: 'product-edit', component: ProductFormView, meta: { permissions: ['consulter les produits', 'gérer les produits'] } },
+        { path: 'users', name: 'users', component: UserListView, meta: { roles: ['Superadministrateur'], permissions: ['gérer les utilisateurs'] } },
+        { path: 'users/new', name: 'user-create', component: UserFormView, meta: { roles: ['Superadministrateur'], permissions: ['gérer les utilisateurs'] } },
+        { path: 'users/:id', name: 'user-detail', component: UserDetailView, meta: { roles: ['Superadministrateur'], permissions: ['gérer les utilisateurs'] } },
+        { path: 'users/:id/edit', name: 'user-edit', component: UserFormView, meta: { roles: ['Superadministrateur'], permissions: ['gérer les utilisateurs'] } },
+        { path: 'roles', name: 'roles', component: RoleListView, meta: { roles: ['Superadministrateur'], permissions: ['gérer les rôles'] } },
+        { path: 'roles/new', name: 'role-create', component: RoleFormView, meta: { roles: ['Superadministrateur'], permissions: ['gérer les rôles'] } },
+        { path: 'roles/:id', name: 'role-detail', component: RoleDetailView, meta: { roles: ['Superadministrateur'], permissions: ['gérer les rôles'] } },
+        { path: 'roles/:id/edit', name: 'role-edit', component: RoleFormView, meta: { roles: ['Superadministrateur'], permissions: ['gérer les rôles'] } },
+        { path: 'permissions', name: 'permissions', component: PermissionListView, meta: { roles: ['Superadministrateur'], permissions: ['gérer les permissions'] } },
+        { path: 'permissions/new', name: 'permission-create', component: PermissionFormView, meta: { roles: ['Superadministrateur'], permissions: ['gérer les permissions'] } },
+        { path: 'permissions/:id/edit', name: 'permission-edit', component: PermissionFormView, meta: { roles: ['Superadministrateur'], permissions: ['gérer les permissions'] } },
       ],
     },
     { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView },
@@ -34,6 +53,7 @@ router.beforeEach(async (to) => {
   if (to.name === 'login' && auth.isAuthenticated) return { name: 'home' }
   if (to.meta.public) return true
   if (!auth.isAuthenticated) return { name: 'login', query: { redirect: to.fullPath } }
+  if (to.meta.roles?.some((role) => !auth.hasRole(role))) return { name: 'home', query: { access: 'denied' } }
   if (to.meta.permissions?.some((permission) => !auth.hasPermission(permission))) {
     return { name: 'home', query: { access: 'denied' } }
   }

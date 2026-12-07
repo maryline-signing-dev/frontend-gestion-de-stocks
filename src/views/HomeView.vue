@@ -12,6 +12,9 @@
       <span><strong>{{ canConsultProducts ? 'Produits' : 'Ajouter un produit' }}</strong><small>{{ canConsultProducts ? 'Consulter et gérer le catalogue' : 'Créer une fiche produit' }}</small></span>
       <span class="ms-auto" aria-hidden="true">→</span>
     </RouterLink>
+    <RouterLink v-if="auth.hasRole('Superadministrateur') && auth.hasPermission('gérer les utilisateurs')" class="home-module-link" :to="{name:'users'}"><span><strong>Utilisateurs</strong><small>Comptes, rôles et permissions directes</small></span><span class="ms-auto" aria-hidden="true">→</span></RouterLink>
+    <RouterLink v-if="auth.hasRole('Superadministrateur') && auth.hasPermission('gérer les rôles')" class="home-module-link" :to="{name:'roles'}"><span><strong>Rôles</strong><small>Rôles et permissions associées</small></span><span class="ms-auto" aria-hidden="true">→</span></RouterLink>
+    <RouterLink v-if="auth.hasRole('Superadministrateur') && auth.hasPermission('gérer les permissions')" class="home-module-link" :to="{name:'permissions'}"><span><strong>Permissions</strong><small>Catalogue des autorisations</small></span><span class="ms-auto" aria-hidden="true">→</span></RouterLink>
     <p v-else class="home-description mb-0">Aucun module n’est accessible avec les permissions actuelles.</p>
   </section>
 </template>
